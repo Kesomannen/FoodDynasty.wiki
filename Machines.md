@@ -1,6 +1,6 @@
 # Overview
 
-Machines in Food Dynasty are composed of a `GridObject` and various machine components. Components communicate with eachother using `Events` and `CheckEvents`. For example, the Food Dispenser component raises an event whenever it dispenses food. These components implement `IMachineComponent`, which also makes them visible in the `ItemExplorer`.
+Machines in Food Dynasty are composed of a `GridObject` and various machine components. Components communicate with each other using `Events` and `Conditions` instead of hard coded references. For example, the Food Dispenser component raises an event whenever it dispenses food. These components implement `IMachineComponent`, which also makes them visible in the `ItemExplorer`.
 
 Additionally, all machines have the `MouseEventTrigger` and `MachineEntity` components. The former listens for mouse events and raises events, allowing machines to be selected and interacted with. The later links the machine to the corresponding `MachineItemData`, allowing it to be removed and returned to the inventory.
 
@@ -12,11 +12,11 @@ Some components accept and/or require separate assets. These are regular `Script
 
 `FoodFilterGroups` filter out `FoodBehaviours` based on traits. They are composed of multiple `FoodFilters` which target one trait each. For float and integer traits, filters check if the trait is in a specified range, while boolean traits are checked with a simple comparison. If a trait is not present, its default value is used (`0` for numbers, `false` for booleans). Filters checking for a tag ignore this rule and simply check if the tag exists.
 
-![bild](https://github.com/Kesomannen/FoodDynasty/assets/113015915/ff6c167e-307a-40b2-9752-a272eb2897eb)
+![bild](https://github.com/Kesomannen/FoodDynasty/assets/113015915/20441e14-e95f-4472-abd3-bac69b2c53c1)
 
 _Example of simple filter group that checks for cooked bread. It has two filters: one that checks for the `Dough` tag, and a second one for the `Baked` tag._
 
-![bild](https://github.com/Kesomannen/FoodDynasty/assets/113015915/c2c6b24a-d1e0-4ac2-b2b8-6289dec4e56a)
+![bild](https://github.com/Kesomannen/FoodDynasty/assets/113015915/92914267-8a3c-4bd9-a9b1-e7872658c58a)
 
 _Example of a filter group that checks if food can be softened. It has the same filters as the previous one as well as one that checks if the `Softened` trait is between 0 and 9._
 
@@ -35,6 +35,38 @@ _Example of modifier group that bakes bread. It multiplies the sell price by 10 
 ![bild](https://github.com/Kesomannen/FoodDynasty/assets/113015915/bd025af5-71ea-42d6-8846-54f722a8df00)
 
 _Example of modifier group that softens food. It will increase the food's value by 10% and the `Softened` trait by 1._
+
+## Events
+
+`Events` are normal C# events wrapped in a component, allowing them to be referenced in the editor. Events can have an argument of any type, but machine components almost always use `FoodBehaviour` events. For example, the `FoodTrigger` component raises a `FoodBehaviour` event when it is triggered, passing the food that triggered it as an argument.
+
+`Conditions` can be polled by any component, returning a boolean value. Other components can add their own criterion, which must succeed for the polling to succeed. For example, the `Supply` component adds a criterion that checks whether there is adequate amounts of a certain resource. A `FoodModifier` can then poll the same condition to check if it can apply a topping.
+
+## Components
+
+Some components derive from the abstract `FoodMachineComponent`. It provides an abstraction for components that accept food through an event, filtered by a `FoodFilterGroup` and/or a `Condition`.
+
+**Derived from** `FoodMachineComponent`
+
+* **Food Seller**: Applies a `Modifier` to food's sell price before disposing it and converting its value to money.
+
+* **Food Disposer**: Disposes food without selling.
+
+* **Food Modifier**: Applies a `FoodModifierGroup`.
+
+* **Food Merger**: Requires a reference to a Supply. Disposes food, merging a number of them, combining their sell price and adding supply. Can listen to a separate event in order to apply the merged sell values to other food.
+
+* **Food Splitter**: Similar to `Food Merger`, but adds multiple supply units per food.
+
+**Other**
+
+* **Food Dispenser**: Creates `FoodBehaviours` at a spawn point a number of times per second. Polls a condition whenever a dispense is attempted and raises an event when food is dispensed.
+
+* **Supply**: 
+
+* **Conveyor**: Requires a kinematic `Rigidbody` component. Moves objects at a configurable speed.
+
+* **Food Trigger**: Uses standard Unity trigger messages to detect incoming `FoodBehaviours` to raise an event. Most often used in conjunction with `FoodMachineComponents`.
 
 # Examples
 
