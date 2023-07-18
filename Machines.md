@@ -24,7 +24,7 @@ _Example of a filter group that checks if food can be softened. It has the same 
 
 `FoodModifierGroups` consist of multiple trait and model modifiers, and a sell price modifier. The sell price modifier is of the type `Modifier`, which allows for percentual, multiplicative and additive operations.
 
-A model can be added as a base model, overriding the original one (for example baking bread) or as a topping, which adds to the original (for example adding cheese). For performance, you have to provide a `GenericObjectPool` instead of a traditional prefab for model modifiers.
+A model can be added as a base model, overriding the original one (for example baking bread), or as a topping, which adds to the original (for example adding cheese). For performance reasons, you have to provide a `GenericObjectPool` instead of a traditional prefab for model modifiers.
 
 Trait modifiers target one trait each. Modifiers targeting int and float traits can either set or apply a `Modifier` to the current value of that trait. Bool modifiers set the current value, while tag modifiers simply add the tag if not already present on the `FoodBehaviour`.
 
