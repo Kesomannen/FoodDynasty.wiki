@@ -10,7 +10,7 @@ Some components accept and/or require separate assets. These are regular `Script
 
 ### Filters
 
-`FoodFilterGroups` filter out `FoodBehaviours` based on traits. They are composed of multiple `FoodFilters` which target one trait each. For float and integer traits, filters check if the trait is in a specified range, while boolean traits are checked with a simple comparison. If a trait is not present, its default value is used (`0` for numbers, `false` for booleans). Filters checking for a tag ignore these rules and simply check if the tag exists.
+`FoodFilterGroups` filter out `FoodBehaviours` based on traits. They are composed of multiple `FoodFilters` which target one trait each. For float and integer traits, filters check if the trait is in a specified range, while boolean traits are checked with a simple comparison. If a trait is not present, its default value is used (`0` for numbers, `false` for booleans). Filters checking for a tag ignore thius rule and simply check if the tag exists.
 
 ![bild](https://github.com/Kesomannen/FoodDynasty/assets/113015915/ff6c167e-307a-40b2-9752-a272eb2897eb)
 
