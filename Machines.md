@@ -28,6 +28,10 @@ A model can be added as a base model, overriding the original one (for example b
 
 Trait modifiers target one trait each. Modifiers targeting int and float traits can either set or apply a `Modifier` to the current value of that trait. Bool modifiers can only set the current value, while tag modifiers simply add the tag if not already present on the `FoodBehaviour`.
 
+![bild](https://github.com/Kesomannen/FoodDynasty/assets/113015915/409e7e1d-62fb-42a5-903b-67d230fff79e)
+
+_Example of modifier group, which bakes bread. It multiplies the sell value by 10 and _
+
 # Examples
 
 ![BreadOven drawio](https://github.com/Kesomannen/FoodDynasty/assets/113015915/5356a271-631c-42c8-9707-16a0d66e6d18)
