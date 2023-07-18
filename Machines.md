@@ -60,7 +60,7 @@ Some components derive from the abstract `FoodMachineComponent`. It provides an 
 
 **Other**
 
-* **Food Dispenser**: Creates `FoodBehaviours` at a spawn point a number of times per second. Polls a condition whenever a dispense is attempted and raises an event when food is dispensed.
+* **Food Dispenser**: Creates `FoodBehaviours` at a spawn point with a configurable interval. Polls a condition whenever a dispense is attempted and raises an event when food is dispensed.
 
 * **Supply**: 
 
