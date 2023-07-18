@@ -30,7 +30,11 @@ Trait modifiers target one trait each. Modifiers targeting int and float traits 
 
 ![bild](https://github.com/Kesomannen/FoodDynasty/assets/113015915/409e7e1d-62fb-42a5-903b-67d230fff79e)
 
-_Example of modifier group, which bakes bread. It multiplies the sell value by 10 and _
+_Example of modifier group that bakes bread. It multiplies the sell price by 10 and applies a base model from the `Bread Pool`. It also contains one trait modifier, which adds the tag `Baked`._
+
+![bild](https://github.com/Kesomannen/FoodDynasty/assets/113015915/bd025af5-71ea-42d6-8846-54f722a8df00)
+
+_Example of modifier group that softens food. It will increase the food's value by 10% and the `Softened` trait by 1._
 
 # Examples
 
