@@ -1,1 +1,1 @@
-Welcome to the FoodDynasty wiki!
+Welcome to the Food Dynasty wiki!
