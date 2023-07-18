@@ -14,3 +14,15 @@ Food Dynasty is structured with modularity in mind. Each system has its own name
 * **Dynasty.Food** contains types for food modification, filtering and data.
 
 * **Dynasty.Machine** defines components that act on food.
+
+# Dynasty.Library
+
+# Dynasty.Core
+
+# Dynasty.UI
+
+# Dynasty.Persistent
+
+# Dynasty.Food
+
+# Dynasty.Machine
