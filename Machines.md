@@ -60,7 +60,7 @@ Some components derive from the abstract `FoodMachineComponent`. It provides an 
 
 **Other**
 
-* **Food Dispenser**: Creates `FoodBehaviours` at a spawn point with a configurable interval. Polls a condition whenever a dispense is attempted and raises an event when food is dispensed.
+* **Food Dispenser**: Draws `FoodBehaviours` from a pool at a spawn point with a configurable interval. Polls a condition whenever a dispense is attempted and raises an event when food is dispensed.
 
 * **Supply**: 
 
@@ -70,6 +70,14 @@ Some components derive from the abstract `FoodMachineComponent`. It provides an 
 
 # Examples
 
-![BreadOven drawio](https://github.com/Kesomannen/FoodDynasty/assets/113015915/5356a271-631c-42c8-9707-16a0d66e6d18)
+![BreadOven drawio(9)](https://github.com/Kesomannen/FoodDynasty/assets/113015915/10490937-7f2e-4b67-a043-5e1970318620)
 
-Structure of _Bread Oven_.
+_Structure of Bread Oven_.
+
+![BreadOven drawio(8)](https://github.com/Kesomannen/FoodDynasty/assets/113015915/79093ff4-cbec-4d50-a02e-80041981a24c)
+
+_Structure of Dough Dispenser._
+
+![BreadOven drawio(7)](https://github.com/Kesomannen/FoodDynasty/assets/113015915/f91762f8-230f-4c37-af50-a7713820f67b)
+
+_Structure of Spice Adder._
