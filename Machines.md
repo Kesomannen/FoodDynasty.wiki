@@ -32,4 +32,4 @@ Trait modifiers target one trait each. Modifiers targeting int and float traits 
 
 ![BreadOven drawio](https://github.com/Kesomannen/FoodDynasty/assets/113015915/5356a271-631c-42c8-9707-16a0d66e6d18)
 
-This is the structure of the _Bread Oven_.
+Structure of _Bread Oven_.
