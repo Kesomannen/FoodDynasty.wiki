@@ -1,7 +1,7 @@
 
 # Overview
 
-Food Dynasty is structured with modularity in mind. Each system has its own namespace linked to an [Assembly Definition](https://docs.unity3d.com/Manual/ScriptCompilationAssemblyDefinitionFiles.html), with references to other namespaces it depends on.
+Food Dynasty is designed with modularity in mind. Each system has its own namespace linked to an [Assembly Definition](https://docs.unity3d.com/Manual/ScriptCompilationAssemblyDefinitionFiles.html), with references to other namespaces it depends on.
 
 * **Dynasty.Library** contains code that does not depend on any other namespace and rarely changes. Extensions, helpers and simple classes can be found here. Every other namespace depends on this one.
 
