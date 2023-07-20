@@ -1,3 +1,5 @@
+# Welcome!
+
 Welcome to the Food Dyansty wiki!
 
 # Project Structure
