@@ -1,8 +1,8 @@
 # Overview
 
-Machines in Food Dynasty are composed of a `GridObject` and various machine components. Components communicate with each other using `Events` and `Conditions` instead of hard coded references. For example, the Food Dispenser component raises an event whenever it dispenses food. These components implement `IMachineComponent`, which also makes them visible in the `ItemExplorer`.
+Machines in Food Dynasty are composed of a `GridObject` and various machine components. Components communicate with each other using `Events` and `Conditions`, instead of hard-coded references. For example, the Food Dispenser component raises an event whenever it dispenses food, which a `Supply` can listen to and subtract its current value.
 
-Additionally, all machines have the `MouseEventTrigger` and `MachineEntity` components. The former listens for mouse events and raises events, allowing machines to be selected and interacted with. The later links the machine to the corresponding `MachineItemData`, allowing it to be removed and returned to the inventory.
+Additionally, all machines have the `MouseEventTrigger` and `MachineEntity` components. The former listens for mouse input and raises events, allowing machines to be selected and interacted with. The later links the machine to the corresponding `MachineItemData`, allowing it to be removed and returned to the inventory.
 
 ## Assets
 
@@ -40,7 +40,7 @@ _Example of modifier group that softens food. It will increase the food's value 
 
 `Events` are normal C# events wrapped in a component, allowing them to be referenced in the editor. Events can have an argument of any type, but machine components almost always use `FoodBehaviour` events. For example, the `FoodTrigger` component raises a `FoodBehaviour` event when it is triggered, passing the food that triggered it as an argument.
 
-`Conditions` can be polled by any component, returning a boolean value. Other components can add their own criterion, which must succeed for the polling to succeed. For example, the `Supply` component adds a criterion that checks whether there is adequate amounts of a certain resource. A `FoodModifier` can then poll the same condition to check if it can apply a topping.
+`Conditions` can be polled by any component, returning a boolean value. Other components can add their own criterion, which must succeed for the polling to succeed. For example, the `Supply` component adds a criterion that checks whether there is adequate supply. A `FoodModifier` can then poll the same condition to check if it can apply a topping to incoming food.
 
 ## Components
 
@@ -66,7 +66,7 @@ Some components derive from the abstract `FoodMachineComponent`. It provides an 
 
 * **Conveyor**: Requires a kinematic `Rigidbody` component. Moves objects at a configurable speed.
 
-* **Food Trigger**: Uses standard Unity trigger messages to detect incoming `FoodBehaviours` to raise an event. Most often used in conjunction with `FoodMachineComponents`.
+* **Food Trigger**: Uses standard Unity trigger messages to detect incoming `FoodBehaviours` and raises an event. Most often used in conjunction with `FoodMachineComponents`.
 
 # Examples
 
